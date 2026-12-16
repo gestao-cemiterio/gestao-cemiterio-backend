@@ -72,7 +72,7 @@ export default function Home() {
         </section>
 
         <footer className="text-sm text-stone-500">
-          Backend em operação • Next.js
+          Backend em operação • Next.js • Prefeitura
         </footer>
       </div>
     </main>
