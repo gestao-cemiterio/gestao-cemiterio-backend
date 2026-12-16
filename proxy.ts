@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const ORIGEM_PADRAO = "http://localhost:5000";
+const ORIGENS_PADRAO = [
+  "http://localhost:5000",
+  "https://cemiteriopirpirituba.vercel.app",
+  "https://gestao-cemiterio-frontend.vercel.app",
+];
 
 function origensPermitidas(): string[] {
-  const configurado = process.env.ALLOWED_ORIGINS ?? ORIGEM_PADRAO;
+  const configurado = process.env.ALLOWED_ORIGINS ?? "";
 
-  return configurado
-    .split(",")
+  return [...ORIGENS_PADRAO, ...configurado.split(",")]
     .map((origem) => origem.trim())
     .filter(Boolean);
 }
