@@ -8,6 +8,15 @@ export class ApiError extends Error {
   }
 }
 
+export function ehConflitoUnico(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: unknown }).code === "23505"
+  );
+}
+
 export function toErroResponse(error: unknown): Response {
   if (error instanceof ApiError) {
     return Response.json({ erro: error.message }, { status: error.status });
